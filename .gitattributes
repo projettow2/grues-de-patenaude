@@ -1,0 +1,36 @@
+# Force LF for text files
+* text=auto eol=lf
+
+# Treat Unity YAML assets as text
+*.meta text
+*.unity text
+*.prefab text
+*.mat text
+*.anim text
+*.controller text
+*.asset text
+*.overrideController text
+*.physicMaterial text
+*.physicsMaterial2D text
+
+# Binary files
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.psd binary
+*.tga binary
+*.fbx binary
+*.obj binary
+*.wav binary
+*.mp3 binary
+*.ogg binary
+*.dll binary
+*.exe binary
+*.zip binary
+*.unitypackage binary
+
+# Prevent merge conflicts in Unity scenes/prefabs
+*.unity merge=unityyamlmerge eol=lf
+*.prefab merge=unityyamlmerge eol=lf
+*.asset merge=unityyamlmerge eol=lf
+*.meta merge=unityyamlmerge eol=lf

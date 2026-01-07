@@ -1,0 +1,716 @@
+<CraneData generated_by="Copilot" generated_on="2025-12-18T05:10:00-05:00">
+
+  <!-- ========================================================= -->
+  <!-- 1. CRANE INFORMATION                                      -->
+  <!-- ========================================================= -->
+  <CraneInfo>
+    <Manufacturer>**xml manufactuer**</Manufacturer>
+    <Model>National 800</Model>
+    <SerialNumber></SerialNumber>
+    <Year></Year>
+    <MaxRatedCapacity_lbs>46000</MaxRatedCapacity_lbs>
+
+    <AvailableBoomLengths_ft>29;44;58;72;86;100</AvailableBoomLengths_ft>
+    <AvailableJibs_ft>25;44</AvailableJibs_ft>
+    <OutriggerModes>full;partial;stowed</OutriggerModes>
+
+    <HookBlocks>HB-172;HB-1p;HB-2p;HB-3p</HookBlocks>
+
+    <Offsets>
+      <HookOffset_ft>0.0</HookOffset_ft>
+      <BoomPivotOffset_ft>0.0</BoomPivotOffset_ft>
+      <CounterweightOffset_ft>0.0</CounterweightOffset_ft>
+      <JibTipOffset_ft>0.0</JibTipOffset_ft>
+      <OutriggerPadOffset_ft>0.0</OutriggerPadOffset_ft>
+      <StabilizerHeightOffset_ft>1</StabilizerHeightOffset_ft>
+    </Offsets>
+
+    <DirectionPriorities>
+      <Priority order="1">Arrière (180°)</Priority>
+      <Priority order="2">Droite (90°)</Priority>
+      <Priority order="3">Avant (0°)</Priority>
+      <Priority order="4">Gauche (270°)</Priority>
+    </DirectionPriorities>
+  </CraneInfo>
+
+  <!-- ========================================================= -->
+  <!-- 2. CONFIGURATION                                          -->
+  <!-- ========================================================= -->
+  <Configuration>
+
+    <Elevation>
+      <BaseElevation_in>55</BaseElevation_in>
+      <StabilizerHeightOffset_ft>1</StabilizerHeightOffset_ft>
+      <StabilizerHeightOffset_in>12</StabilizerHeightOffset_in>
+      <TotalElevation_in>67</TotalElevation_in>
+      <TotalElevation_ft>5.583333</TotalElevation_ft>
+    </Elevation>
+
+    <Orientation>
+      <FacingDegrees>180</FacingDegrees>
+      <FacingDescription>Orientée vers l'arrière du transporteur</FacingDescription>
+    </Orientation>
+
+    <Clearances>
+      <Rear_ft>10</Rear_ft>
+      <Front_ft>30</Front_ft>
+      <Lateral>
+        <Stowed_in>88</Stowed_in>
+        <Stowed_ft>7.333333</Stowed_ft>
+        <Partial_in>168</Partial_in>
+        <Partial_ft>14</Partial_ft>
+        <Full_in>208</Full_in>
+        <Full_ft>17.333333</Full_ft>
+      </Lateral>
+    </Clearances>
+
+    <HeadToHookClearance>
+      <Clearance equipment_id="HB-172" description="Lest reclassé en crochet" value_ft="8.1667" value_in="98" />
+      <Clearance equipment_id="HB-1p"  description="Moufle 1 poulie"          value_ft="9" value_in="108" />
+      <Clearance equipment_id="HB-2p"  description="Moufle 2 poulies"         value_ft="9" value_in="108" />
+      <Clearance equipment_id="HB-3p"  description="Moufle 3 poulies"         value_ft="9" value_in="108" />
+      <DefaultClearance_ft>9</DefaultClearance_ft>
+    </HeadToHookClearance>
+
+  </Configuration>
+
+  <!-- ========================================================= -->
+  <!-- 3. EQUIPMENT                                              -->
+  <!-- ========================================================= -->
+  <Equipment>
+
+    <HookBlocks>
+      <HookBlock id="HB-172">
+        <Description>Lest reclassé en crochet</Description>
+        <Weight_lbs>172</Weight_lbs>
+        <Capacity_tons_us>7</Capacity_tons_us>
+        <Capacity_lbs>14000</Capacity_lbs>
+      </HookBlock>
+
+      <HookBlock id="HB-1p">
+        <Description>Moufle 1 poulie</Description>
+        <Weight_lbs>312</Weight_lbs>
+        <Capacity_tons_us>12.5</Capacity_tons_us>
+        <Capacity_lbs>25000</Capacity_lbs>
+      </HookBlock>
+
+      <HookBlock id="HB-2p">
+        <Description>Moufle 2 poulies</Description>
+        <Weight_lbs>338</Weight_lbs>
+        <Capacity_tons_us>20</Capacity_tons_us>
+        <Capacity_lbs>40000</Capacity_lbs>
+      </HookBlock>
+
+      <HookBlock id="HB-3p">
+        <Description>Moufle 3 poulies</Description>
+        <Weight_lbs>575</Weight_lbs>
+        <Capacity_tons_us>20</Capacity_tons_us>
+        <Capacity_lbs>40000</Capacity_lbs>
+      </HookBlock>
+    </HookBlocks>
+
+    <AuxiliarySheaves>
+      <Sheave id="AS-65">
+        <Description>Poulie auxiliaire</Description>
+        <Weight_lbs>65</Weight_lbs>
+        <Capacity_tons_us>8</Capacity_tons_us>
+        <Capacity_lbs>16000</Capacity_lbs>
+      </Sheave>
+    </AuxiliarySheaves>
+
+    <LiftingCables>
+      <Cable id="LC-325-9-16">
+        <Description>Câble de levage</Description>
+        <Length_ft>325</Length_ft>
+        <NominalCapacity_lbs>7700</NominalCapacity_lbs>
+        <Diameter_in>9/16</Diameter_in>
+        <RotationResistant>true</RotationResistant>
+        <Mass_lbs_per_ft>0.56</Mass_lbs_per_ft>
+        <TotalMass_lbs>182.0</TotalMass_lbs>
+      </Cable>
+    </LiftingCables>
+
+  </Equipment>
+    <!-- ========================================================= -->
+  <!-- 4. CHARTS (FULL + PARTIAL + STOWED + JIB)                 -->
+  <!-- ========================================================= -->
+  <Charts>
+
+    <!-- ===================== -->
+    <!-- FULL OUTRIGGERS       -->
+    <!-- ===================== -->
+
+    <ChartForBoom length_ft="58" outrigger="full">
+      <FlechetteAdjustment removed="false" add_lbs="450" />
+      <Offsets>
+        <ChartHookOffset_ft>0.0</ChartHookOffset_ft>
+        <ChartBoomOffset_ft>0.0</ChartBoomOffset_ft>
+      </Offsets>
+      <Entry radius="12" angle="78"   load="18050" />
+      <Entry radius="14" angle="76"   load="15750" />
+      <Entry radius="16" angle="74"   load="13850" />
+      <Entry radius="20" angle="69.5" load="11250" />
+      <Entry radius="25" angle="64"   load="8950" />
+      <Entry radius="30" angle="58.5" load="7350" />
+      <Entry radius="35" angle="53"   load="6100" />
+      <Entry radius="40" angle="46"   load="5100" />
+      <Entry radius="45" angle="38"   load="4250" />
+      <Entry radius="50" angle="28.5" load="3400" />
+      <Entry radius="55" angle="14"   load="2200" />
+    </ChartForBoom>
+
+    <ChartForBoom length_ft="72" outrigger="full">
+      <FlechetteAdjustment removed="false" add_lbs="350" />
+      <Offsets>
+        <ChartHookOffset_ft>0.0</ChartHookOffset_ft>
+        <ChartBoomOffset_ft>0.0</ChartBoomOffset_ft>
+      </Offsets>
+      <Entry radius="14" angle="79.5" load="14350" />
+      <Entry radius="16" angle="77.5" load="12650" />
+      <Entry radius="20" angle="74.5" load="10350" />
+      <Entry radius="25" angle="70"   load="8250" />
+      <Entry radius="30" angle="66"   load="6650" />
+      <Entry radius="35" angle="61.5" load="5600" />
+      <Entry radius="40" angle="56.5" load="4750" />
+      <Entry radius="45" angle="51.5" load="4050" />
+      <Entry radius="50" angle="46"   load="3450" />
+      <Entry radius="55" angle="40"   load="2900" />
+      <Entry radius="60" angle="33"   load="2350" />
+      <Entry radius="65" angle="24"   load="1800" />
+      <Entry radius="70" angle="6.5"  load="700" />
+    </ChartForBoom>
+
+    <ChartForBoom length_ft="86" outrigger="full">
+      <FlechetteAdjustment removed="false" add_lbs="300" />
+      <Offsets>
+        <ChartHookOffset_ft>0.0</ChartHookOffset_ft>
+        <ChartBoomOffset_ft>0.0</ChartBoomOffset_ft>
+      </Offsets>
+      <Entry radius="20" angle="77.5" load="9500" />
+      <Entry radius="25" angle="74"   load="7650" />
+      <Entry radius="30" angle="70.5" load="6150" />
+      <Entry radius="35" angle="67"   load="5200" />
+      <Entry radius="40" angle="63"   load="4400" />
+      <Entry radius="45" angle="59.5" load="3800" />
+      <Entry radius="50" angle="55"   load="3250" />
+      <Entry radius="55" angle="51"   load="2800" />
+      <Entry radius="60" angle="46.5" load="2400" />
+      <Entry radius="65" angle="41"   load="2000" />
+      <Entry radius="70" angle="35.5" load="1600" />
+      <Entry radius="75" angle="29"   load="1250" />
+      <Entry radius="80" angle="20"   load="800" />
+    </ChartForBoom>
+
+    <ChartForBoom length_ft="100" outrigger="full">
+      <FlechetteAdjustment removed="false" add_lbs="250" />
+      <Offsets>
+        <ChartHookOffset_ft>0.0</ChartHookOffset_ft>
+        <ChartBoomOffset_ft>0.0</ChartBoomOffset_ft>
+      </Offsets>
+      <Entry radius="20" angle="80"   load="7450" />
+      <Entry radius="25" angle="77"   load="7100" />
+      <Entry radius="30" angle="74"   load="5850" />
+      <Entry radius="35" angle="71"   load="4900" />
+      <Entry radius="40" angle="67.5" load="4250" />
+      <Entry radius="45" angle="64.5" load="3650" />
+      <Entry radius="50" angle="61"   load="3150" />
+      <Entry radius="55" angle="57.5" load="2650" />
+      <Entry radius="60" angle="54"   load="2300" />
+      <Entry radius="65" angle="50"   load="1850" />
+      <Entry radius="70" angle="46"   load="1650" />
+      <Entry radius="75" angle="42"   load="1350" />
+      <Entry radius="80" angle="37"   load="1050" />
+      <Entry radius="85" angle="32"   load="800" />
+      <Entry radius="90" angle="25"   load="500" />
+    </ChartForBoom>
+
+    <!-- ===================== -->
+    <!-- FULL JIBS             -->
+    <!-- ===================== -->
+
+    <ChartForJib name="Jib25" length_ft="25" outrigger="full">
+      <Offsets>
+        <ChartJibOffset_ft>0.0</ChartJibOffset_ft>
+      </Offsets>
+      <Entry radius="30" angle="78"   load="3900" />
+      <Entry radius="35" angle="75.5" load="3400" />
+      <Entry radius="40" angle="73"   load="2800" />
+      <Entry radius="45" angle="70.5" load="2350" />
+      <Entry radius="50" angle="68"   load="1850" />
+      <Entry radius="55" angle="65"   load="1500" />
+      <Entry radius="60" angle="62.5" load="1300" />
+      <Entry radius="65" angle="60"   load="1100" />
+      <Entry radius="70" angle="57"   load="750" />
+      <Entry radius="75" angle="54.5" load="600" />
+    </ChartForJib>
+
+    <ChartForJib name="Jib44" length_ft="44" outrigger="full">
+      <Offsets>
+        <ChartJibOffset_ft>0.0</ChartJibOffset_ft>
+      </Offsets>
+      <Entry radius="30" angle="80"   load="2750" />
+      <Entry radius="35" angle="78"   load="2500" />
+      <Entry radius="40" angle="76"   load="2250" />
+      <Entry radius="45" angle="74"   load="2000" />
+      <Entry radius="50" angle="72"   load="1850" />
+      <Entry radius="55" angle="70"   load="1600" />
+      <Entry radius="60" angle="67.5" load="1350" />
+      <Entry radius="65" angle="65"   load="1050" />
+      <Entry radius="70" angle="63"   load="950" />
+      <Entry radius="75" angle="60.5" load="800" />
+      <Entry radius="80" angle="58"   load="600" />
+    </ChartForJib>
+
+    <!-- ===================== -->
+    <!-- PARTIAL OUTRIGGERS    -->
+    <!-- ===================== -->
+
+    <ChartForBoom length_ft="29" outrigger="partial">
+      <FlechetteAdjustment removed="false" add_lbs="800" />
+      <Offsets>
+        <ChartHookOffset_ft>0.0</ChartHookOffset_ft>
+        <ChartBoomOffset_ft>0.0</ChartBoomOffset_ft>
+      </Offsets>
+      <Entry radius="5"  angle="79"   load="46000" />
+      <Entry radius="8"  angle="72.5" load="30700" />
+      <Entry radius="10" angle="68"   load="25500" />
+      <Entry radius="12" angle="63.5" load="21800" />
+      <Entry radius="14" angle="59"   load="19000" />
+      <Entry radius="16" angle="54"   load="16700" />
+      <Entry radius="20" angle="43"   load="13400" />
+      <Entry radius="25" angle="25"   load="8950" />
+    </ChartForBoom>
+
+    <ChartForBoom length_ft="44" outrigger="partial">
+      <FlechetteAdjustment removed="false" add_lbs="600" />
+      <Offsets>
+        <ChartHookOffset_ft>0.0</ChartHookOffset_ft>
+        <ChartBoomOffset_ft>0.0</ChartBoomOffset_ft>
+      </Offsets>
+      <Entry radius="8"  angle="79"   load="27900" />
+      <Entry radius="10" angle="76"   load="23200" />
+      <Entry radius="12" angle="73.5" load="19700" />
+      <Entry radius="14" angle="70.5" load="17200" />
+      <Entry radius="16" angle="68"   load="15200" />
+      <Entry radius="20" angle="61"   load="12200" />
+      <Entry radius="25" angle="54"   load="9700" />
+      <Entry radius="30" angle="45"   load="6800" />
+      <Entry radius="35" angle="35"   load="4900" />
+      <Entry radius="40" angle="20"   load="3500" />
+    </ChartForBoom>
+
+    <ChartForBoom length_ft="58" outrigger="partial">
+      <FlechetteAdjustment removed="false" add_lbs="450" />
+      <Offsets>
+        <ChartHookOffset_ft>0.0</ChartHookOffset_ft>
+        <ChartBoomOffset_ft>0.0</ChartBoomOffset_ft>
+      </Offsets>
+      <Entry radius="12" angle="78"   load="18050" />
+      <Entry radius="14" angle="76"   load="15750" />
+      <Entry radius="16" angle="74"   load="13850" />
+      <Entry radius="20" angle="69.5" load="11250" />
+      <Entry radius="25" angle="64"   load="8950" />
+      <Entry radius="30" angle="58.5" load="7250" />
+      <Entry radius="35" angle="53"   load="5300" />
+      <Entry radius="40" angle="46"   load="3900" />
+      <Entry radius="45" angle="38"   load="2850" />
+      <Entry radius="50" angle="28.5" load="2000" />
+      <Entry radius="55" angle="14"   load="1400" />
+    </ChartForBoom>
+
+    <ChartForBoom length_ft="72" outrigger="partial">
+      <FlechetteAdjustment removed="false" add_lbs="350" />
+      <Offsets>
+        <ChartHookOffset_ft>0.0</ChartHookOffset_ft>
+        <ChartBoomOffset_ft>0.0</ChartBoomOffset_ft>
+      </Offsets>
+      <Entry radius="14" angle="79.5" load="14350" />
+      <Entry radius="16" angle="77.5" load="12650" />
+      <Entry radius="20" angle="74.5" load="10350" />
+      <Entry radius="25" angle="70"   load="8250" />
+      <Entry radius="30" angle="66"   load="6650" />
+      <Entry radius="35" angle="61.5" load="5550" />
+      <Entry radius="40" angle="56.5" load="4100" />
+      <Entry radius="45" angle="51.5" load="3050" />
+      <Entry radius="50" angle="46"   load="2250" />
+      <Entry radius="55" angle="40"   load="1650" />
+      <Entry radius="60" angle="33"   load="1150" />
+      <Entry radius="65" angle="24"   load="700" />
+    </ChartForBoom>
+
+    <ChartForBoom length_ft="86" outrigger="partial">
+      <FlechetteAdjustment removed="false" add_lbs="300" />
+      <Offsets>
+        <ChartHookOffset_ft>0.0</ChartHookOffset_ft>
+        <ChartBoomOffset_ft>0.0</ChartBoomOffset_ft>
+      </Offsets>
+      <Entry radius="20" angle="77.5" load="9550" />
+      <Entry radius="25" angle="74"   load="7650" />
+      <Entry radius="30" angle="70.5" load="6150" />
+      <Entry radius="35" angle="67"   load="5200" />
+      <Entry radius="40" angle="63"   load="4300" />
+      <Entry radius="45" angle="59.5" load="3250" />
+      <Entry radius="50" angle="55"   load="2400" />
+      <Entry radius="55" angle="51"   load="1800" />
+      <Entry radius="60" angle="46.5" load="1300" />
+      <Entry radius="65" angle="41"   load="850" />
+      <Entry radius="70" angle="35.5" load="500" />
+    </ChartForBoom>
+
+    <ChartForBoom length_ft="100" outrigger="partial">
+      <FlechetteAdjustment removed="false" add_lbs="250" />
+      <Offsets>
+        <ChartHookOffset_ft>0.0</ChartHookOffset_ft>
+        <ChartBoomOffset_ft>0.0</ChartBoomOffset_ft>
+      </Offsets>
+      <Entry radius="20" angle="80"   load="7450" />
+      <Entry radius="25" angle="77"   load="7100" />
+      <Entry radius="30" angle="74"   load="5850" />
+      <Entry radius="35" angle="71"   load="4900" />
+      <Entry radius="40" angle="67.5" load="4250" />
+      <Entry radius="45" angle="64.5" load="3500" />
+      <Entry radius="50" angle="61"   load="2550" />
+      <Entry radius="55" angle="57.5" load="1900" />
+      <Entry radius="60" angle="54"   load="1400" />
+      <Entry radius="65" angle="50"   load="950" />
+      <Entry radius="70" angle="46"   load="600" />
+    </ChartForBoom>
+
+    <!-- ===================== -->
+    <!-- PARTIAL JIBS          -->
+    <!-- ===================== -->
+
+    <ChartForJib name="Jib25" length_ft="25" outrigger="partial">
+      <Offsets>
+        <ChartJibOffset_ft>0.0</ChartJibOffset_ft>
+      </Offsets>
+      <Entry radius="30" angle="78"   load="3900" />
+      <Entry radius="35" angle="75.5" load="3400" />
+      <Entry radius="40" angle="73"   load="2800" />
+      <Entry radius="45" angle="70.5" load="2350" />
+      <Entry radius="50" angle="68"   load="1850" />
+      <Entry radius="55" angle="65"   load="1500" />
+      <Entry radius="60" angle="62.5" load="1100" />
+      <Entry radius="65" angle="60"   load="700" />
+    </ChartForJib>
+
+    <ChartForJib name="Jib44" length_ft="44" outrigger="partial">
+      <Offsets>
+        <ChartJibOffset_ft>0.0</ChartJibOffset_ft>
+      </Offsets>
+      <Entry radius="30" angle="80"   load="2750" />
+      <Entry radius="35" angle="78"   load="2500" />
+      <Entry radius="40" angle="76"   load="2250" />
+      <Entry radius="45" angle="74"   load="2000" />
+      <Entry radius="50" angle="72"   load="1850" />
+      <Entry radius="55" angle="70"   load="1600" />
+      <Entry radius="60" angle="67.5" load="1350" />
+      <Entry radius="65" angle="65"   load="1050" />
+      <Entry radius="70" angle="63"   load="900" />
+      <Entry radius="75" angle="60.5" load="550" />
+    </ChartForJib>
+
+    <!-- ===================== -->
+    <!-- STOWED OUTRIGGERS     -->
+    <!-- ===================== -->
+
+    <ChartForBoom length_ft="29" outrigger="stowed">
+      <FlechetteAdjustment removed="false" add_lbs="0" />
+      <Entry radius="5"  angle="79"   load="46000" />
+      <Entry radius="8"  angle="72.5" load="21800" />
+      <Entry radius="10" angle="68"   load="16350" />
+      <Entry radius="12" angle="63.5" load="12200" />
+      <Entry radius="14" angle="59"   load="8780" />
+      <Entry radius="16" angle="54"   load="6500" />
+      <Entry radius="20" angle="43"   load="3250" />
+      <Entry radius="25" angle="25"   load="1050" />
+    </ChartForBoom>
+
+    <ChartForBoom length_ft="44" outrigger="stowed">
+      <FlechetteAdjustment removed="false" add_lbs="0" />
+      <Entry radius="8"  angle="79"   load="28500" />
+      <Entry radius="10" angle="76"   load="17200" />
+      <Entry radius="12" angle="73.5" load="12900" />
+      <Entry radius="14" angle="70.5" load="9150" />
+      <Entry radius="16" angle="68"   load="7600" />
+      <Entry radius="20" angle="61"   load="4500" />
+      <Entry radius="25" angle="54"   load="2200" />
+      <Entry radius="30" angle="45"   load="1000" />
+    </ChartForBoom>
+
+    <ChartForBoom length_ft="58" outrigger="stowed">
+      <FlechetteAdjustment removed="false" add_lbs="0" />
+      <Entry radius="12" angle="78"   load="12100" />
+      <Entry radius="14" angle="76"   load="9850" />
+      <Entry radius="16" angle="74"   load="7900" />
+      <Entry radius="20" angle="69.5" load="5050" />
+      <Entry radius="25" angle="64"   load="2650" />
+      <Entry radius="30" angle="58.5" load="1350" />
+      <Entry radius="35" angle="53"   load="500" />
+    </ChartForBoom>
+
+    <ChartForBoom length_ft="72" outrigger="stowed">
+      <FlechetteAdjustment removed="false" add_lbs="0" />
+      <Entry radius="16" angle="77.5" load="7250" />
+      <Entry radius="20" angle="74.5" load="4750" />
+      <Entry radius="25" angle="70"   load="2900" />
+      <Entry radius="30" angle="66"   load="1600" />
+      <Entry radius="35" angle="61.5" load="700" />
+    </ChartForBoom>
+
+    <ChartForBoom length_ft="86" outrigger="stowed">
+      <FlechetteAdjustment removed="false" add_lbs="0" />
+      <Entry radius="20" angle="76.8" load="4900" />
+      <Entry radius="25" angle="73.5" load="3100" />
+      <Entry radius="30" angle="69.8" load="1750" />
+      <Entry radius="35" angle="66.1" load="800" />
+    </ChartForBoom>
+
+    <ChartForBoom length_ft="100" outrigger="stowed">
+      <FlechetteAdjustment removed="false" add_lbs="0" />
+      <Entry radius="25" angle="76.2" load="3200" />
+      <Entry radius="30" angle="73.1" load="2000" />
+      <Entry radius="35" angle="69.9" load="900" />
+    </ChartForBoom>
+
+  </Charts>
+
+  
+  
+    <!-- ========================================================= -->
+  <!-- 5. CHARTS SUMMARY                                         -->
+  <!-- ========================================================= -->
+  <ChartsSummary>
+
+    <ChartSummary id="Boom29_partial">
+      <Length_ft>29</Length_ft>
+      <Outrigger>partial</Outrigger>
+      <FlechetteAdjustment_add_lbs>800</FlechetteAdjustment_add_lbs>
+      <EntriesCount>8</EntriesCount>
+      <MinRadius_ft>5</MinRadius_ft>
+      <MaxRadius_ft>25</MaxRadius_ft>
+      <MaxLoad_lbs>46000</MaxLoad_lbs>
+      <MinLoad_lbs>8950</MinLoad_lbs>
+    </ChartSummary>
+
+    <ChartSummary id="Boom29_stowed">
+      <Length_ft>29</Length_ft>
+      <Outrigger>stowed</Outrigger>
+      <FlechetteAdjustment_add_lbs>0</FlechetteAdjustment_add_lbs>
+      <EntriesCount>8</EntriesCount>
+      <MinRadius_ft>5</MinRadius_ft>
+      <MaxRadius_ft>25</MaxRadius_ft>
+      <MaxLoad_lbs>46000</MaxLoad_lbs>
+      <MinLoad_lbs>1050</MinLoad_lbs>
+    </ChartSummary>
+
+    <ChartSummary id="Boom44_partial">
+      <Length_ft>44</Length_ft>
+      <Outrigger>partial</Outrigger>
+      <FlechetteAdjustment_add_lbs>600</FlechetteAdjustment_add_lbs>
+      <EntriesCount>10</EntriesCount>
+      <MinRadius_ft>8</MinRadius_ft>
+      <MaxRadius_ft>40</MaxRadius_ft>
+      <MaxLoad_lbs>27900</MaxLoad_lbs>
+      <MinLoad_lbs>3500</MinLoad_lbs>
+    </ChartSummary>
+
+    <ChartSummary id="Boom44_stowed">
+      <Length_ft>44</Length_ft>
+      <Outrigger>stowed</Outrigger>
+      <FlechetteAdjustment_add_lbs>0</FlechetteAdjustment_add_lbs>
+      <EntriesCount>8</EntriesCount>
+      <MinRadius_ft>8</MinRadius_ft>
+      <MaxRadius_ft>30</MaxRadius_ft>
+      <MaxLoad_lbs>28500</MaxLoad_lbs>
+      <MinLoad_lbs>1000</MinLoad_lbs>
+    </ChartSummary>
+
+    <ChartSummary id="Boom58_full">
+      <Length_ft>58</Length_ft>
+      <Outrigger>full</Outrigger>
+      <FlechetteAdjustment_add_lbs>450</FlechetteAdjustment_add_lbs>
+      <EntriesCount>11</EntriesCount>
+      <MinRadius_ft>12</MinRadius_ft>
+      <MaxRadius_ft>55</MaxRadius_ft>
+      <MaxLoad_lbs>18050</MaxLoad_lbs>
+      <MinLoad_lbs>2200</MinLoad_lbs>
+    </ChartSummary>
+
+    <ChartSummary id="Boom58_partial">
+      <Length_ft>58</Length_ft>
+      <Outrigger>partial</Outrigger>
+      <FlechetteAdjustment_add_lbs>450</FlechetteAdjustment_add_lbs>
+      <EntriesCount>11</EntriesCount>
+      <MinRadius_ft>12</MinRadius_ft>
+      <MaxRadius_ft>55</MaxRadius_ft>
+      <MaxLoad_lbs>18050</MaxLoad_lbs>
+      <MinLoad_lbs>1400</MinLoad_lbs>
+    </ChartSummary>
+
+    <ChartSummary id="Boom58_stowed">
+      <Length_ft>58</Length_ft>
+      <Outrigger>stowed</Outrigger>
+      <FlechetteAdjustment_add_lbs>0</FlechetteAdjustment_add_lbs>
+      <EntriesCount>7</EntriesCount>
+      <MinRadius_ft>12</MinRadius_ft>
+      <MaxRadius_ft>35</MaxRadius_ft>
+      <MaxLoad_lbs>12100</MaxLoad_lbs>
+      <MinLoad_lbs>500</MinLoad_lbs>
+    </ChartSummary>
+
+    <ChartSummary id="Boom72_full">
+      <Length_ft>72</Length_ft>
+      <Outrigger>full</Outrigger>
+      <FlechetteAdjustment_add_lbs>350</FlechetteAdjustment_add_lbs>
+      <EntriesCount>13</EntriesCount>
+      <MinRadius_ft>14</MinRadius_ft>
+      <MaxRadius_ft>70</MaxRadius_ft>
+      <MaxLoad_lbs>14350</MaxLoad_lbs>
+      <MinLoad_lbs>700</MinLoad_lbs>
+    </ChartSummary>
+
+    <ChartSummary id="Boom72_partial">
+      <Length_ft>72</Length_ft>
+      <Outrigger>partial</Outrigger>
+      <FlechetteAdjustment_add_lbs>350</FlechetteAdjustment_add_lbs>
+      <EntriesCount>12</EntriesCount>
+      <MinRadius_ft>14</MinRadius_ft>
+      <MaxRadius_ft>65</MaxRadius_ft>
+      <MaxLoad_lbs>14350</MaxLoad_lbs>
+      <MinLoad_lbs>700</MinLoad_lbs>
+    </ChartSummary>
+
+    <ChartSummary id="Boom72_stowed">
+      <Length_ft>72</Length_ft>
+      <Outrigger>stowed</Outrigger>
+      <FlechetteAdjustment_add_lbs>0</FlechetteAdjustment_add_lbs>
+      <EntriesCount>5</EntriesCount>
+      <MinRadius_ft>16</MinRadius_ft>
+      <MaxRadius_ft>35</MaxRadius_ft>
+      <MaxLoad_lbs>7250</MaxLoad_lbs>
+      <MinLoad_lbs>700</MinLoad_lbs>
+    </ChartSummary>
+
+    <ChartSummary id="Boom86_full">
+      <Length_ft>86</Length_ft>
+      <Outrigger>full</Outrigger>
+      <FlechetteAdjustment_add_lbs>300</FlechetteAdjustment_add_lbs>
+      <EntriesCount>13</EntriesCount>
+      <MinRadius_ft>20</MinRadius_ft>
+      <MaxRadius_ft>80</MaxRadius_ft>
+      <MaxLoad_lbs>9500</MaxLoad_lbs>
+      <MinLoad_lbs>800</MinLoad_lbs>
+    </ChartSummary>
+
+    <ChartSummary id="Boom86_partial">
+      <Length_ft>86</Length_ft>
+      <Outrigger>partial</Outrigger>
+      <FlechetteAdjustment_add_lbs>300</FlechetteAdjustment_add_lbs>
+      <EntriesCount>11</EntriesCount>
+      <MinRadius_ft>20</MinRadius_ft>
+      <MaxRadius_ft>70</MaxRadius_ft>
+      <MaxLoad_lbs>9550</MaxLoad_lbs>
+      <MinLoad_lbs>500</MinLoad_lbs>
+    </ChartSummary>
+
+    <ChartSummary id="Boom86_stowed">
+      <Length_ft>86</Length_ft>
+      <Outrigger>stowed</Outrigger>
+      <FlechetteAdjustment_add_lbs>0</FlechetteAdjustment_add_lbs>
+      <EntriesCount>4</EntriesCount>
+      <MinRadius_ft>20</MinRadius_ft>
+      <MaxRadius_ft>35</MaxRadius_ft>
+      <MaxLoad_lbs>4900</MaxLoad_lbs>
+      <MinLoad_lbs>800</MinLoad_lbs>
+    </ChartSummary>
+
+    <ChartSummary id="Boom100_full">
+      <Length_ft>100</Length_ft>
+      <Outrigger>full</Outrigger>
+      <FlechetteAdjustment_add_lbs>250</FlechetteAdjustment_add_lbs>
+      <EntriesCount>15</EntriesCount>
+      <MinRadius_ft>20</MinRadius_ft>
+      <MaxRadius_ft>90</MaxRadius_ft>
+      <MaxLoad_lbs>7450</MaxLoad_lbs>
+      <MinLoad_lbs>500</MinLoad_lbs>
+    </ChartSummary>
+
+    <ChartSummary id="Boom100_partial">
+      <Length_ft>100</Length_ft>
+      <Outrigger>partial</Outrigger>
+      <FlechetteAdjustment_add_lbs>250</FlechetteAdjustment_add_lbs>
+      <EntriesCount>11</EntriesCount>
+      <MinRadius_ft>20</MinRadius_ft>
+      <MaxRadius_ft>70</MaxRadius_ft>
+      <MaxLoad_lbs>7450</MaxLoad_lbs>
+      <MinLoad_lbs>600</MinLoad_lbs>
+    </ChartSummary>
+
+    <ChartSummary id="Boom100_stowed">
+      <Length_ft>100</Length_ft>
+      <Outrigger>stowed</Outrigger>
+      <FlechetteAdjustment_add_lbs>0</FlechetteAdjustment_add_lbs>
+      <EntriesCount>3</EntriesCount>
+      <MinRadius_ft>25</MinRadius_ft>
+      <MaxRadius_ft>35</MaxRadius_ft>
+      <MaxLoad_lbs>3200</MaxLoad_lbs>
+      <MinLoad_lbs>900</MinLoad_lbs>
+    </ChartSummary>
+
+    <ChartSummary id="Jib25_full">
+      <Name>Jib25</Name>
+      <Length_ft>25</Length_ft>
+      <Outrigger>full</Outrigger>
+      <EntriesCount>10</EntriesCount>
+      <MinRadius_ft>30</MinRadius_ft>
+      <MaxRadius_ft>75</MaxRadius_ft>
+      <MaxLoad_lbs>3900</MaxLoad_lbs>
+      <MinLoad_lbs>600</MinLoad_lbs>
+    </ChartSummary>
+
+    <ChartSummary id="Jib25_partial">
+      <Name>Jib25</Name>
+      <Length_ft>25</Length_ft>
+      <Outrigger>partial</Outrigger>
+      <EntriesCount>8</EntriesCount>
+      <MinRadius_ft>30</MinRadius_ft>
+      <MaxRadius_ft>65</MaxRadius_ft>
+      <MaxLoad_lbs>3900</MaxLoad_lbs>
+      <MinLoad_lbs>700</MinLoad_lbs>
+    </ChartSummary>
+
+    <ChartSummary id="Jib44_full">
+      <Name>Jib44</Name>
+      <Length_ft>44</Length_ft>
+      <Outrigger>full</Outrigger>
+      <EntriesCount>11</EntriesCount>
+      <MinRadius_ft>30</MinRadius_ft>
+      <MaxRadius_ft>80</MaxRadius_ft>
+      <MaxLoad_lbs>2750</MaxLoad_lbs>
+      <MinLoad_lbs>600</MinLoad_lbs>
+    </ChartSummary>
+
+    <ChartSummary id="Jib44_partial">
+      <Name>Jib44</Name>
+      <Length_ft>44</Length_ft>
+      <Outrigger>partial</Outrigger>
+      <EntriesCount>10</EntriesCount>
+      <MinRadius_ft>30</MinRadius_ft>
+      <MaxRadius_ft>75</MaxRadius_ft>
+      <MaxLoad_lbs>2750</MaxLoad_lbs>
+      <MinLoad_lbs>550</MinLoad_lbs>
+    </ChartSummary>
+
+  </ChartsSummary>
+
+  <!-- ========================================================= -->
+  <!-- 6. FINAL NOTES                                            -->
+  <!-- ========================================================= -->
+  <FinalNotes>
+    <Note>Fichier complet incluant toutes les chartes, équipements, configuration et paramètres.</Note>
+    <Note>Champs constructeur à compléter avant usage officiel.</Note>
+    <Note>Vérifier compatibilité mécanique et limites combinées avant levage.</Note>
+  </FinalNotes>
+
+</CraneData>
