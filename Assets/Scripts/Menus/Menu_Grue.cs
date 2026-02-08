@@ -1,10 +1,15 @@
+using System.Collections;
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class Menu_Grue : Menu
 {
     private TMP_Dropdown dropdown;
     public Transform infoRoot;
+    public ScrollRect scrollRect;
+
 
     private void OnEnable()
     {
@@ -41,7 +46,20 @@ public class Menu_Grue : Menu
         ClearFields();
         // Fill fields
         FillFields();
+        StartCoroutine(ResetScroll());
     }
+
+    private IEnumerator ResetScroll()
+    {
+
+        scrollRect.gameObject.SetActive(false);
+        yield return null; // attendre un frame
+        scrollRect.gameObject.SetActive(true);
+
+        Canvas.ForceUpdateCanvases();
+        scrollRect.verticalNormalizedPosition = 1f;
+    }
+
 
     private void ClearFields()
     {
