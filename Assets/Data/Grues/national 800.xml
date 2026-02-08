@@ -4,7 +4,7 @@
   <!-- 1. CRANE INFORMATION                                      -->
   <!-- ========================================================= -->
   <CraneInfo>
-    <Manufacturer>**xml manufactuer**</Manufacturer>
+    <Manufacturer>**xml manufacturer**</Manufacturer>
     <Model>National 800</Model>
     <SerialNumber></SerialNumber>
     <Year></Year>
@@ -31,6 +31,7 @@
       <Priority order="3">Avant (0°)</Priority>
       <Priority order="4">Gauche (270°)</Priority>
     </DirectionPriorities>
+    <CraneType>Boom Truck</CraneType>
   </CraneInfo>
 
   <!-- ========================================================= -->
@@ -46,6 +47,12 @@
       <TotalElevation_ft>5.583333</TotalElevation_ft>
     </Elevation>
 
+    <Height>
+      <TransportHeight_ft>12.5</TransportHeight_ft>
+      <WorkingHeight_ft>45.75</WorkingHeight_ft>
+    </Height>
+
+
     <Orientation>
       <FacingDegrees>180</FacingDegrees>
       <FacingDescription>Orientée vers l'arrière du transporteur</FacingDescription>
@@ -55,14 +62,13 @@
       <Rear_ft>10</Rear_ft>
       <Front_ft>30</Front_ft>
       <Lateral>
-        <Stowed_in>88</Stowed_in>
+        <Default_ft>8.5</Default_ft>
         <Stowed_ft>7.333333</Stowed_ft>
-        <Partial_in>168</Partial_in>
         <Partial_ft>14</Partial_ft>
-        <Full_in>208</Full_in>
         <Full_ft>17.333333</Full_ft>
       </Lateral>
     </Clearances>
+
 
     <HeadToHookClearance>
       <Clearance equipment_id="HB-172" description="Lest reclassé en crochet" value_ft="8.1667" value_in="98" />
@@ -131,7 +137,7 @@
     </LiftingCables>
 
   </Equipment>
-    <!-- ========================================================= -->
+  <!-- ========================================================= -->
   <!-- 4. CHARTS (FULL + PARTIAL + STOWED + JIB)                 -->
   <!-- ========================================================= -->
   <Charts>
@@ -475,9 +481,9 @@
 
   </Charts>
 
-  
-  
-    <!-- ========================================================= -->
+
+
+  <!-- ========================================================= -->
   <!-- 5. CHARTS SUMMARY                                         -->
   <!-- ========================================================= -->
   <ChartsSummary>
@@ -705,12 +711,12 @@
   </ChartsSummary>
 
   <!-- ========================================================= -->
-  <!-- 6. FINAL NOTES                                            -->
+  <!-- 6. NOTES                                            -->
   <!-- ========================================================= -->
-  <FinalNotes>
+  <Notes>
     <Note>Fichier complet incluant toutes les chartes, équipements, configuration et paramètres.</Note>
     <Note>Champs constructeur à compléter avant usage officiel.</Note>
     <Note>Vérifier compatibilité mécanique et limites combinées avant levage.</Note>
-  </FinalNotes>
+  </Notes>
 
 </CraneData>

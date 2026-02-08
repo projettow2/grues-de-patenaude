@@ -9,6 +9,13 @@ public class EntryPoint : MonoBehaviour
     void Start()
     {
         Debug.Log("L'application est bien demarree.");
-        Canvas.SetActive(true);
+        OnStart_Display();
+    }
+
+    private void OnStart_Display()
+    {
+        // Affiche Canvas et panels
+        foreach (Transform t in Canvas.transform)
+            if(t.childCount > 0) t.gameObject.SetActive(true);
     }
 }

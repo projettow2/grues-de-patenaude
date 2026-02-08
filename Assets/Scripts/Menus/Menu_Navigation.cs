@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class Menu : MonoBehaviour
+public class Menu_Navigation : Menu
 {
     public enum MenuType {None, Grue, Equipement, Chartes, Simulateurs}
 
@@ -12,6 +12,8 @@ public class Menu : MonoBehaviour
     public GameObject panelEquipement;
     public GameObject panelChartes;
     public GameObject panelSimulateurs;
+
+      
 
     void Start()
     {

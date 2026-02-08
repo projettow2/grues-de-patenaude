@@ -1,29 +1,36 @@
+﻿using System;
 using System.Collections.Generic;
 using System.IO;
-using System.Xml.Serialization;
 using System.Xml;
-using UnityEngine;
-using System;
-using static UnityEngine.Audio.GeneratorInstance;
+using System.Xml.Linq;
+using System.Xml.Serialization;
 using Unity.VisualScripting;
+using UnityEngine;
+using static UnityEngine.Audio.GeneratorInstance;
 
 static public class Grue
 {
     static public CraneData craneData;
 
-    static public void LoadGrue(string filename)
+    static public bool LoadGrue(string filename)
     {
         string fullPath = System.IO.Path.Combine(Paths.FOLDER_GRUES, filename.EndsWith(".xml") ? filename : filename + ".xml");
 
         if (!System.IO.File.Exists(fullPath))
         {
             Debug.LogError($"File does not exist: {fullPath}");
-            return;
+            return false;
         }
 
         Debug.Log($"Ready to load: {fullPath}");
         craneData = LoadXml<CraneData>(fullPath);
-        Debug.Log(craneData.IsUnityNull());
+        if (craneData.IsUnityNull())
+        {
+            Debug.LogError("Failed to load crane data.");
+            return false;
+        }
+
+        return true;
     }
 
     public static T LoadXml<T>(string fullPath)
@@ -35,11 +42,45 @@ static public class Grue
         }
 
         XmlSerializer serializer = new XmlSerializer(typeof(T));
+        T result;
 
+        // Désérialisation standard
         using (FileStream stream = new FileStream(fullPath, FileMode.Open))
         {
-            return (T)serializer.Deserialize(stream);
+            result = (T)serializer.Deserialize(stream);
         }
+
+        // Charger le XML brut pour le post-traitement
+        XElement xml = XElement.Load(fullPath);
+
+        // Si on charge un CraneData, on applique les parsers spécialisés
+        if (result is CraneData crane)
+        {
+            // Aller chercher <Configuration>
+            var configXml = xml.Element("Configuration");
+            if (configXml == null)
+            {
+                Debug.LogError("Pas de noeud <Configuration> dans le XML");
+                return result;
+            }
+
+            // Aller chercher <Clearances>
+            var clearancesXml = configXml.Element("Clearances");
+            if (clearancesXml == null)
+            {
+                Debug.LogError("Pas de noeud <Clearances> dans <Configuration>");
+                return result;
+            }
+
+            // Parser les dégagements latéraux
+            ClearanceParser.ParseLateralClearances(crane.Configuration.Clearances, clearancesXml);
+
+            // Debug temporaire
+            Debug.Log("Nombre de valeurs latérales: "
+                + crane.Configuration.Clearances.Lateral.Values.Count);
+        }
+
+        return result;
     }
 }
 
@@ -56,15 +97,16 @@ public class CraneData
     [XmlArrayItem("ChartForJib", typeof(ChartForJib))]
     public List<object> Charts { get; set; }
     public ChartsSummary ChartsSummary { get; set; }
-    public FinalNotes FinalNotes { get; set; }
+    public Notes Notes { get; set; }
 }
 
 public class CraneInfo
 {
-    public string Owner { get; set; }
+    public string Manufacturer { get; set; }
     public string Model { get; set; }
     public string SerialNumber { get; set; }
     public string Year { get; set; }
+    public string CraneType { get; set; }
     public int MaxRatedCapacity_lbs { get; set; }
 
     public string AvailableBoomLengths_ft { get; set; }
@@ -105,8 +147,9 @@ public class Configuration
 {
     public Elevation Elevation { get; set; }
     public Orientation Orientation { get; set; }
-    public Clearances Clearances { get; set; }
+    public Clearances Clearances { get; set; } = new Clearances();
     public HeadToHookClearance HeadToHookClearance { get; set; }
+    public Height Height { get; set; } = new Height();
 }
 
 public class Elevation
@@ -126,20 +169,44 @@ public class Orientation
 
 public class Clearances
 {
-    public float Rear_ft { get; set; }
-    public float Front_ft { get; set; }
-    public LateralClearance Lateral { get; set; }
+    public float? Rear_ft { get; set; }
+    public float? Front_ft { get; set; }
+    public LateralClearances Lateral { get; set; } = new LateralClearances();
 }
 
-public class LateralClearance
+public class LateralClearances
 {
-    public float Stowed_in { get; set; }
-    public float Stowed_ft { get; set; }
-    public float Partial_in { get; set; }
-    public float Partial_ft { get; set; }
-    public float Full_in { get; set; }
-    public float Full_ft { get; set; }
+    [XmlIgnore]
+    // Key = "Default", "Stowed", "Partial", "Full", etc.
+    public Dictionary<string, float?> Values { get; set; } = new Dictionary<string, float?>();
 }
+
+public static class ClearanceParser
+{
+    public static void ParseLateralClearances(Clearances c, XElement clearancesXml)
+    {
+        var lateral = clearancesXml.Element("Lateral");
+        if (lateral == null)
+            return;
+
+        foreach (var element in lateral.Elements())
+        {
+            string name = element.Name.LocalName;
+
+            // On ne garde que les balises *_ft
+            if (name.EndsWith("_ft"))
+            {
+                string key = name.Replace("_ft", ""); // ex: Stowed_ft → Stowed
+
+                if (float.TryParse(element.Value, out float value))
+                    c.Lateral.Values[key] = value;
+                else
+                    c.Lateral.Values[key] = null;
+            }
+        }
+    }
+}
+
 
 public class HeadToHookClearance
 {
@@ -312,8 +379,14 @@ public class ChartSummary
     public string Name { get; set; } // pour les jibs
 }
 
-public class FinalNotes
+public class Notes
 {
     [XmlElement("Note")]
-    public List<string> Notes { get; set; }
+    public List<string> Items { get; set; }
+}
+
+public class Height
+{
+    public float? TransportHeight_ft { get; set; }
+    public float? WorkingHeight_ft { get; set; }
 }
