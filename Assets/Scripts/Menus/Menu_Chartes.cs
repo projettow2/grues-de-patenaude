@@ -408,28 +408,35 @@ public class Menu_Chartes : MonoBehaviour
 
     }
 
-
-
-
     private void FillCellUnified(GameObject cell, float radius, float length, ChartType type)
     {
         string outrigger = dropdownOutriggers.options[dropdownOutriggers.value].text.ToLower();
 
-        if (!Grue.craneData.chartIndex.TryGetValue((type, outrigger, length), out var chart))
+        var ui = cell.GetComponent<ChartCellUI>();
+        if (ui == null)
         {
-            cell.GetComponentInChildren<TMPro.TMP_Text>().text = "-\n-";
+            Debug.LogError("❌ ChartCellUI manquant sur le prefab !");
             return;
         }
 
+        // 1) Trouver la charte
+        if (!Grue.craneData.chartIndex.TryGetValue((type, outrigger, length), out var chart))
+        {
+            ui.SetEmpty();
+            return;
+        }
+
+        // 2) Trouver l'entrée
         var entry = chart.Entries.FirstOrDefault(e => Mathf.Abs(e.Radius - radius) < 0.1f);
 
         if (entry == null)
         {
-            cell.GetComponentInChildren<TMPro.TMP_Text>().text = "-\n-";
+            ui.SetEmpty();
             return;
         }
 
-        cell.GetComponentInChildren<TMPro.TMP_Text>().text = $"{entry.Load}\n{entry.Angle}";
+        // 3) Cellule valide → on remplit
+        ui.SetData(entry.Load, radius, length, entry.Angle, type, outrigger);
     }
 
     private void DebugScrollState(string tag)
