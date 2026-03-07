@@ -27,11 +27,11 @@ public class PanelSection : MonoBehaviour
     {
         transform.GetChild(0).GetComponent<TMPro.TMP_Text>().text = isOpen ? " ▲ " + sectionName : " ▼ " + sectionName;
 
-            Debug.Log("isOpen?  " + isOpen);
+         //   Debug.Log("isOpen?  " + isOpen);
         foreach (FieldDisplay fd in GetComponentsInChildren<FieldDisplay>(true))
         {
             fd.gameObject.SetActive(isOpen);
-            Debug.Log("Setting " + fd.fieldName + " to " + isOpen);
+        //    Debug.Log("Setting " + fd.fieldName + " to " + isOpen);
         }
     }
 }

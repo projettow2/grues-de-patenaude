@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using System.Xml;
 using System.Xml.Linq;
 using System.Xml.Serialization;
@@ -24,6 +25,14 @@ static public class Grue
 
         Debug.Log($"Ready to load: {fullPath}");
         craneData = LoadXml<CraneData>(fullPath);
+        Debug.Log("Charts loaded = " + Grue.craneData.Charts?.Count);
+        foreach (var chart in Grue.craneData.Charts)
+        {
+            Debug.Log(
+                $"[{chart.GetType().Name}] Length={chart.LengthFt}, Mode={chart.Type}, Outrigger={chart.Outrigger}, Entries={chart.Entries?.Count}"
+            );
+        }
+
         if (craneData.IsUnityNull())
         {
             Debug.LogError("Failed to load crane data.");
@@ -83,21 +92,85 @@ static public class Grue
         return result;
     }
 }
+public enum ChartType
+{
+    Boom,
+    Jib
+}
 
+public abstract class Chart
+{
+    [XmlAttribute("length_ft")]
+    public float LengthFt { get; set; }
+
+    [XmlIgnore]
+    public ChartType Type { get; set; } // Boom ou Jib
+
+    [XmlAttribute("outrigger")]
+    public string Outrigger { get; set; }
+
+    // IMPORTANT : XmlElement("Entry") pour matcher ton XML existant
+    [XmlElement("Entry")]
+    public List<ChartEntry> Entries { get; set; }
+}
 
 [XmlRoot("CraneData")]
 public class CraneData
 {
+    [XmlElement(Order = 1)]
     public CraneInfo CraneInfo { get; set; }
+
+    [XmlElement(Order = 2)]
     public Configuration Configuration { get; set; }
+
+    [XmlElement(Order = 3)]
     public Equipment Equipment { get; set; }
 
-    [XmlArray("Charts")]
+    [XmlArray("Charts", Order = 4)]
     [XmlArrayItem("ChartForBoom", typeof(ChartForBoom))]
     [XmlArrayItem("ChartForJib", typeof(ChartForJib))]
-    public List<object> Charts { get; set; }
+    public List<Chart> Charts { get; set; }
+
+    [XmlElement(Order = 5)]
     public ChartsSummary ChartsSummary { get; set; }
+
+    [XmlElement(Order = 6)]
     public Notes Notes { get; set; }
+
+    [XmlIgnore]
+    public Dictionary<(ChartType type, string outrigger, float length), Chart> chartIndex;
+
+
+    public ChartEntry GetEntryFor(ChartType type, float length, float radius, string outrigger)
+    {
+        outrigger = outrigger.ToLower();
+
+        if (!chartIndex.TryGetValue((type, outrigger, length), out var chart))
+        {
+            Debug.Log($"❌ Chart not found: type={type}, outrigger={outrigger}, length={length}");
+            return null;
+        }
+
+        return chart.Entries.FirstOrDefault(e => Mathf.Abs(e.Radius - radius) < 0.1f);
+    }
+
+    public void BuildIndex()
+    {
+        chartIndex = new Dictionary<(ChartType, string, float), Chart>();
+
+        foreach (var chart in Charts)
+        {
+            var key = (chart.Type, chart.Outrigger.ToLower(), chart.LengthFt);
+            chartIndex[key] = chart;
+        }
+    }
+
+
+    private bool MatchFloat(float a, float b)
+    {
+        return Mathf.Abs(a - b) < 0.05f;
+    }
+
 }
 
 public class CraneInfo
@@ -116,6 +189,34 @@ public class CraneInfo
 
     public Offsets Offsets { get; set; }
     public DirectionPriorities DirectionPriorities { get; set; }
+
+    [XmlIgnore]
+    public List<string> OutriggerModeList
+    {
+        get
+        {
+            return OutriggerModes?
+                .Split(';')
+                .Select(m => m.Trim())
+                .Where(m => !string.IsNullOrEmpty(m))
+                .ToList()
+                ?? new List<string>();
+        }
+    }
+    [XmlIgnore]
+    public List<float> AvailableBoomLengths
+    {
+        get
+        {
+            return AvailableBoomLengths_ft?
+                .Split(';')
+                .Select(v => float.Parse(v.Trim()))
+                .ToList()
+                ?? new List<float>();
+        }
+    }
+
+
 }
 
 public class Offsets
@@ -292,36 +393,27 @@ public class LiftingCable
     public float TotalMass_lbs { get; set; }
 }
 
-public class ChartForBoom
+public class ChartForBoom : Chart
 {
-    [XmlAttribute("length_ft")]
-    public float LengthFt { get; set; }
-
-    [XmlAttribute("outrigger")]
-    public string Outrigger { get; set; }
+    public ChartForBoom()
+    {
+        Type = ChartType.Boom;
+    }
 
     public FlechetteAdjustment FlechetteAdjustment { get; set; }
-    public ChartOffsets Offsets { get; set; }
 
-    [XmlElement("Entry")]
-    public List<ChartEntry> Entries { get; set; }
 }
 
-public class ChartForJib
+public class ChartForJib : Chart
 {
+    public ChartForJib()
+    {
+        Type = ChartType.Jib;
+    }
+
     [XmlAttribute("name")]
     public string Name { get; set; }
 
-    [XmlAttribute("length_ft")]
-    public float LengthFt { get; set; }
-
-    [XmlAttribute("outrigger")]
-    public string Outrigger { get; set; }
-
-    public ChartJibOffsets Offsets { get; set; }
-
-    [XmlElement("Entry")]
-    public List<ChartEntry> Entries { get; set; }
 }
 
 public class ChartEntry
@@ -345,16 +437,7 @@ public class FlechetteAdjustment
     public float AddLbs { get; set; }
 }
 
-public class ChartOffsets
-{
-    public float ChartHookOffset_ft { get; set; }
-    public float ChartBoomOffset_ft { get; set; }
-}
 
-public class ChartJibOffsets
-{
-    public float ChartJibOffset_ft { get; set; }
-}
 
 public class ChartsSummary
 {

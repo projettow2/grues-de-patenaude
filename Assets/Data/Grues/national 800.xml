@@ -145,6 +145,33 @@
     <!-- ===================== -->
     <!-- FULL OUTRIGGERS       -->
     <!-- ===================== -->
+	
+	<ChartForBoom length_ft="29" outrigger="full">
+	  <FlechetteAdjustment removed="false" add_lbs="450" />
+	  <Entry radius="5"  angle="79"   load="46000" />
+	  <Entry radius="8"  angle="72.5" load="30700" />
+	  <Entry radius="10" angle="68"   load="25500" />
+	  <Entry radius="12" angle="63.5" load="21800" />
+	  <Entry radius="14" angle="59"   load="19000" />
+	  <Entry radius="16" angle="54"   load="16700" />
+	  <Entry radius="20" angle="43"   load="13400" />
+	  <Entry radius="25" angle="25"   load="9700" />
+	</ChartForBoom>
+
+	<ChartForBoom length_ft="44" outrigger="full">
+	  <FlechetteAdjustment removed="false" add_lbs="450" />
+	  <Entry radius="8"  angle="79"   load="27900" />
+	  <Entry radius="10" angle="76"   load="23200" />
+	  <Entry radius="12" angle="73.5" load="19700" />
+	  <Entry radius="14" angle="70.5" load="17200" />
+	  <Entry radius="16" angle="68"   load="15200" />
+	  <Entry radius="20" angle="61"   load="12200" />
+	  <Entry radius="25" angle="54"   load="9700" />
+	  <Entry radius="30" angle="44"   load="7900" />
+	  <Entry radius="35" angle="35"   load="6300" />
+	  <Entry radius="40" angle="20"   load="4600" />
+	</ChartForBoom>
+
 
     <ChartForBoom length_ft="58" outrigger="full">
       <FlechetteAdjustment removed="false" add_lbs="450" />
@@ -167,10 +194,6 @@
 
     <ChartForBoom length_ft="72" outrigger="full">
       <FlechetteAdjustment removed="false" add_lbs="350" />
-      <Offsets>
-        <ChartHookOffset_ft>0.0</ChartHookOffset_ft>
-        <ChartBoomOffset_ft>0.0</ChartBoomOffset_ft>
-      </Offsets>
       <Entry radius="14" angle="79.5" load="14350" />
       <Entry radius="16" angle="77.5" load="12650" />
       <Entry radius="20" angle="74.5" load="10350" />
@@ -188,10 +211,6 @@
 
     <ChartForBoom length_ft="86" outrigger="full">
       <FlechetteAdjustment removed="false" add_lbs="300" />
-      <Offsets>
-        <ChartHookOffset_ft>0.0</ChartHookOffset_ft>
-        <ChartBoomOffset_ft>0.0</ChartBoomOffset_ft>
-      </Offsets>
       <Entry radius="20" angle="77.5" load="9500" />
       <Entry radius="25" angle="74"   load="7650" />
       <Entry radius="30" angle="70.5" load="6150" />
@@ -209,10 +228,6 @@
 
     <ChartForBoom length_ft="100" outrigger="full">
       <FlechetteAdjustment removed="false" add_lbs="250" />
-      <Offsets>
-        <ChartHookOffset_ft>0.0</ChartHookOffset_ft>
-        <ChartBoomOffset_ft>0.0</ChartBoomOffset_ft>
-      </Offsets>
       <Entry radius="20" angle="80"   load="7450" />
       <Entry radius="25" angle="77"   load="7100" />
       <Entry radius="30" angle="74"   load="5850" />
@@ -235,9 +250,6 @@
     <!-- ===================== -->
 
     <ChartForJib name="Jib25" length_ft="25" outrigger="full">
-      <Offsets>
-        <ChartJibOffset_ft>0.0</ChartJibOffset_ft>
-      </Offsets>
       <Entry radius="30" angle="78"   load="3900" />
       <Entry radius="35" angle="75.5" load="3400" />
       <Entry radius="40" angle="73"   load="2800" />
@@ -251,9 +263,6 @@
     </ChartForJib>
 
     <ChartForJib name="Jib44" length_ft="44" outrigger="full">
-      <Offsets>
-        <ChartJibOffset_ft>0.0</ChartJibOffset_ft>
-      </Offsets>
       <Entry radius="30" angle="80"   load="2750" />
       <Entry radius="35" angle="78"   load="2500" />
       <Entry radius="40" angle="76"   load="2250" />
@@ -273,10 +282,6 @@
 
     <ChartForBoom length_ft="29" outrigger="partial">
       <FlechetteAdjustment removed="false" add_lbs="800" />
-      <Offsets>
-        <ChartHookOffset_ft>0.0</ChartHookOffset_ft>
-        <ChartBoomOffset_ft>0.0</ChartBoomOffset_ft>
-      </Offsets>
       <Entry radius="5"  angle="79"   load="46000" />
       <Entry radius="8"  angle="72.5" load="30700" />
       <Entry radius="10" angle="68"   load="25500" />
@@ -289,10 +294,6 @@
 
     <ChartForBoom length_ft="44" outrigger="partial">
       <FlechetteAdjustment removed="false" add_lbs="600" />
-      <Offsets>
-        <ChartHookOffset_ft>0.0</ChartHookOffset_ft>
-        <ChartBoomOffset_ft>0.0</ChartBoomOffset_ft>
-      </Offsets>
       <Entry radius="8"  angle="79"   load="27900" />
       <Entry radius="10" angle="76"   load="23200" />
       <Entry radius="12" angle="73.5" load="19700" />
@@ -307,10 +308,6 @@
 
     <ChartForBoom length_ft="58" outrigger="partial">
       <FlechetteAdjustment removed="false" add_lbs="450" />
-      <Offsets>
-        <ChartHookOffset_ft>0.0</ChartHookOffset_ft>
-        <ChartBoomOffset_ft>0.0</ChartBoomOffset_ft>
-      </Offsets>
       <Entry radius="12" angle="78"   load="18050" />
       <Entry radius="14" angle="76"   load="15750" />
       <Entry radius="16" angle="74"   load="13850" />
@@ -326,10 +323,6 @@
 
     <ChartForBoom length_ft="72" outrigger="partial">
       <FlechetteAdjustment removed="false" add_lbs="350" />
-      <Offsets>
-        <ChartHookOffset_ft>0.0</ChartHookOffset_ft>
-        <ChartBoomOffset_ft>0.0</ChartBoomOffset_ft>
-      </Offsets>
       <Entry radius="14" angle="79.5" load="14350" />
       <Entry radius="16" angle="77.5" load="12650" />
       <Entry radius="20" angle="74.5" load="10350" />
@@ -346,10 +339,6 @@
 
     <ChartForBoom length_ft="86" outrigger="partial">
       <FlechetteAdjustment removed="false" add_lbs="300" />
-      <Offsets>
-        <ChartHookOffset_ft>0.0</ChartHookOffset_ft>
-        <ChartBoomOffset_ft>0.0</ChartBoomOffset_ft>
-      </Offsets>
       <Entry radius="20" angle="77.5" load="9550" />
       <Entry radius="25" angle="74"   load="7650" />
       <Entry radius="30" angle="70.5" load="6150" />
@@ -365,10 +354,6 @@
 
     <ChartForBoom length_ft="100" outrigger="partial">
       <FlechetteAdjustment removed="false" add_lbs="250" />
-      <Offsets>
-        <ChartHookOffset_ft>0.0</ChartHookOffset_ft>
-        <ChartBoomOffset_ft>0.0</ChartBoomOffset_ft>
-      </Offsets>
       <Entry radius="20" angle="80"   load="7450" />
       <Entry radius="25" angle="77"   load="7100" />
       <Entry radius="30" angle="74"   load="5850" />
@@ -387,9 +372,6 @@
     <!-- ===================== -->
 
     <ChartForJib name="Jib25" length_ft="25" outrigger="partial">
-      <Offsets>
-        <ChartJibOffset_ft>0.0</ChartJibOffset_ft>
-      </Offsets>
       <Entry radius="30" angle="78"   load="3900" />
       <Entry radius="35" angle="75.5" load="3400" />
       <Entry radius="40" angle="73"   load="2800" />
@@ -401,9 +383,6 @@
     </ChartForJib>
 
     <ChartForJib name="Jib44" length_ft="44" outrigger="partial">
-      <Offsets>
-        <ChartJibOffset_ft>0.0</ChartJibOffset_ft>
-      </Offsets>
       <Entry radius="30" angle="80"   load="2750" />
       <Entry radius="35" angle="78"   load="2500" />
       <Entry radius="40" angle="76"   load="2250" />

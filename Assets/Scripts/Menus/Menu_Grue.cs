@@ -46,18 +46,9 @@ public class Menu_Grue : Menu
         ClearFields();
         // Fill fields
         FillFields();
-        StartCoroutine(ResetScroll());
-    }
+        Grue.craneData.BuildIndex();
 
-    private IEnumerator ResetScroll()
-    {
-
-        scrollRect.gameObject.SetActive(false);
-        yield return null; // attendre un frame
-        scrollRect.gameObject.SetActive(true);
-
-        Canvas.ForceUpdateCanvases();
-        scrollRect.verticalNormalizedPosition = 1f;
+        CraneEvents.RaiseGrueChanged();
     }
 
 

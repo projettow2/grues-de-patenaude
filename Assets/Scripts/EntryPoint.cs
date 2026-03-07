@@ -16,6 +16,6 @@ public class EntryPoint : MonoBehaviour
     {
         // Affiche Canvas et panels
         foreach (Transform t in Canvas.transform)
-            if(t.childCount > 0) t.gameObject.SetActive(true);
+            if (t.childCount > 0) t.gameObject.SetActive(true);
     }
 }
