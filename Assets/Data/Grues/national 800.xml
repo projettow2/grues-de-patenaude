@@ -84,34 +84,33 @@
   <!-- 3. EQUIPMENT                                              -->
   <!-- ========================================================= -->
   <Equipment>
-
     <HookBlocks>
       <HookBlock id="HB-172">
         <Description>Lest reclassé en crochet</Description>
         <Weight_lbs>172</Weight_lbs>
-        <Capacity_tons_us>7</Capacity_tons_us>
+		<pulley>0</pulley>
         <Capacity_lbs>14000</Capacity_lbs>
       </HookBlock>
 
       <HookBlock id="HB-1p">
         <Description>Moufle 1 poulie</Description>
         <Weight_lbs>312</Weight_lbs>
-        <Capacity_tons_us>12.5</Capacity_tons_us>
+		<pulley>1</pulley>
         <Capacity_lbs>25000</Capacity_lbs>
       </HookBlock>
 
       <HookBlock id="HB-2p">
         <Description>Moufle 2 poulies</Description>
-        <Weight_lbs>338</Weight_lbs>
-        <Capacity_tons_us>20</Capacity_tons_us>
+        <Weight_lbs>338</Weight_lbs>		
+		<pulley>2</pulley>
         <Capacity_lbs>40000</Capacity_lbs>
       </HookBlock>
 
       <HookBlock id="HB-3p">
         <Description>Moufle 3 poulies</Description>
         <Weight_lbs>575</Weight_lbs>
-        <Capacity_tons_us>20</Capacity_tons_us>
-        <Capacity_lbs>40000</Capacity_lbs>
+		<pulley>3</pulley>
+        <Capacity_lbs>60000</Capacity_lbs>
       </HookBlock>
     </HookBlocks>
 
@@ -119,8 +118,6 @@
       <Sheave id="AS-65">
         <Description>Poulie auxiliaire</Description>
         <Weight_lbs>65</Weight_lbs>
-        <Capacity_tons_us>8</Capacity_tons_us>
-        <Capacity_lbs>16000</Capacity_lbs>
       </Sheave>
     </AuxiliarySheaves>
 
@@ -132,15 +129,51 @@
         <Diameter_in>9/16</Diameter_in>
         <RotationResistant>true</RotationResistant>
         <Mass_lbs_per_ft>0.56</Mass_lbs_per_ft>
-        <TotalMass_lbs>182.0</TotalMass_lbs>
       </Cable>
     </LiftingCables>
-
   </Equipment>
   <!-- ========================================================= -->
   <!-- 4. CHARTS (FULL + PARTIAL + STOWED + JIB)                 -->
   <!-- ========================================================= -->
   <Charts>
+    <JibConfig>
+        <DefaultJibState>Stowed</DefaultJibState>
+        <JibCorrectionIncluded>true</JibCorrectionIncluded>
+
+        <!-- Corrections par longueur -->
+        <JibCorrections>
+            <JibCorrection>
+                <Length_ft>29</Length_ft>
+                <Value_lbs>800</Value_lbs>
+            </JibCorrection>
+
+            <JibCorrection>
+                <Length_ft>44</Length_ft>
+                <Value_lbs>600</Value_lbs>
+            </JibCorrection>
+
+            <JibCorrection>
+                <Length_ft>58</Length_ft>
+                <Value_lbs>450</Value_lbs>
+            </JibCorrection>
+
+            <JibCorrection>
+                <Length_ft>72</Length_ft>
+                <Value_lbs>350</Value_lbs>
+            </JibCorrection>
+
+            <JibCorrection>
+                <Length_ft>86</Length_ft>
+                <Value_lbs>300</Value_lbs>
+            </JibCorrection>
+
+            <JibCorrection>
+                <Length_ft>100</Length_ft>
+                <Value_lbs>250</Value_lbs>
+            </JibCorrection>
+        </JibCorrections>
+    </JibConfig>
+
 
     <!-- ===================== -->
     <!-- FULL OUTRIGGERS       -->
@@ -461,233 +494,6 @@
   </Charts>
 
 
-
-  <!-- ========================================================= -->
-  <!-- 5. CHARTS SUMMARY                                         -->
-  <!-- ========================================================= -->
-  <ChartsSummary>
-
-    <ChartSummary id="Boom29_partial">
-      <Length_ft>29</Length_ft>
-      <Outrigger>partial</Outrigger>
-      <FlechetteAdjustment_add_lbs>800</FlechetteAdjustment_add_lbs>
-      <EntriesCount>8</EntriesCount>
-      <MinRadius_ft>5</MinRadius_ft>
-      <MaxRadius_ft>25</MaxRadius_ft>
-      <MaxLoad_lbs>46000</MaxLoad_lbs>
-      <MinLoad_lbs>8950</MinLoad_lbs>
-    </ChartSummary>
-
-    <ChartSummary id="Boom29_stowed">
-      <Length_ft>29</Length_ft>
-      <Outrigger>stowed</Outrigger>
-      <FlechetteAdjustment_add_lbs>0</FlechetteAdjustment_add_lbs>
-      <EntriesCount>8</EntriesCount>
-      <MinRadius_ft>5</MinRadius_ft>
-      <MaxRadius_ft>25</MaxRadius_ft>
-      <MaxLoad_lbs>46000</MaxLoad_lbs>
-      <MinLoad_lbs>1050</MinLoad_lbs>
-    </ChartSummary>
-
-    <ChartSummary id="Boom44_partial">
-      <Length_ft>44</Length_ft>
-      <Outrigger>partial</Outrigger>
-      <FlechetteAdjustment_add_lbs>600</FlechetteAdjustment_add_lbs>
-      <EntriesCount>10</EntriesCount>
-      <MinRadius_ft>8</MinRadius_ft>
-      <MaxRadius_ft>40</MaxRadius_ft>
-      <MaxLoad_lbs>27900</MaxLoad_lbs>
-      <MinLoad_lbs>3500</MinLoad_lbs>
-    </ChartSummary>
-
-    <ChartSummary id="Boom44_stowed">
-      <Length_ft>44</Length_ft>
-      <Outrigger>stowed</Outrigger>
-      <FlechetteAdjustment_add_lbs>0</FlechetteAdjustment_add_lbs>
-      <EntriesCount>8</EntriesCount>
-      <MinRadius_ft>8</MinRadius_ft>
-      <MaxRadius_ft>30</MaxRadius_ft>
-      <MaxLoad_lbs>28500</MaxLoad_lbs>
-      <MinLoad_lbs>1000</MinLoad_lbs>
-    </ChartSummary>
-
-    <ChartSummary id="Boom58_full">
-      <Length_ft>58</Length_ft>
-      <Outrigger>full</Outrigger>
-      <FlechetteAdjustment_add_lbs>450</FlechetteAdjustment_add_lbs>
-      <EntriesCount>11</EntriesCount>
-      <MinRadius_ft>12</MinRadius_ft>
-      <MaxRadius_ft>55</MaxRadius_ft>
-      <MaxLoad_lbs>18050</MaxLoad_lbs>
-      <MinLoad_lbs>2200</MinLoad_lbs>
-    </ChartSummary>
-
-    <ChartSummary id="Boom58_partial">
-      <Length_ft>58</Length_ft>
-      <Outrigger>partial</Outrigger>
-      <FlechetteAdjustment_add_lbs>450</FlechetteAdjustment_add_lbs>
-      <EntriesCount>11</EntriesCount>
-      <MinRadius_ft>12</MinRadius_ft>
-      <MaxRadius_ft>55</MaxRadius_ft>
-      <MaxLoad_lbs>18050</MaxLoad_lbs>
-      <MinLoad_lbs>1400</MinLoad_lbs>
-    </ChartSummary>
-
-    <ChartSummary id="Boom58_stowed">
-      <Length_ft>58</Length_ft>
-      <Outrigger>stowed</Outrigger>
-      <FlechetteAdjustment_add_lbs>0</FlechetteAdjustment_add_lbs>
-      <EntriesCount>7</EntriesCount>
-      <MinRadius_ft>12</MinRadius_ft>
-      <MaxRadius_ft>35</MaxRadius_ft>
-      <MaxLoad_lbs>12100</MaxLoad_lbs>
-      <MinLoad_lbs>500</MinLoad_lbs>
-    </ChartSummary>
-
-    <ChartSummary id="Boom72_full">
-      <Length_ft>72</Length_ft>
-      <Outrigger>full</Outrigger>
-      <FlechetteAdjustment_add_lbs>350</FlechetteAdjustment_add_lbs>
-      <EntriesCount>13</EntriesCount>
-      <MinRadius_ft>14</MinRadius_ft>
-      <MaxRadius_ft>70</MaxRadius_ft>
-      <MaxLoad_lbs>14350</MaxLoad_lbs>
-      <MinLoad_lbs>700</MinLoad_lbs>
-    </ChartSummary>
-
-    <ChartSummary id="Boom72_partial">
-      <Length_ft>72</Length_ft>
-      <Outrigger>partial</Outrigger>
-      <FlechetteAdjustment_add_lbs>350</FlechetteAdjustment_add_lbs>
-      <EntriesCount>12</EntriesCount>
-      <MinRadius_ft>14</MinRadius_ft>
-      <MaxRadius_ft>65</MaxRadius_ft>
-      <MaxLoad_lbs>14350</MaxLoad_lbs>
-      <MinLoad_lbs>700</MinLoad_lbs>
-    </ChartSummary>
-
-    <ChartSummary id="Boom72_stowed">
-      <Length_ft>72</Length_ft>
-      <Outrigger>stowed</Outrigger>
-      <FlechetteAdjustment_add_lbs>0</FlechetteAdjustment_add_lbs>
-      <EntriesCount>5</EntriesCount>
-      <MinRadius_ft>16</MinRadius_ft>
-      <MaxRadius_ft>35</MaxRadius_ft>
-      <MaxLoad_lbs>7250</MaxLoad_lbs>
-      <MinLoad_lbs>700</MinLoad_lbs>
-    </ChartSummary>
-
-    <ChartSummary id="Boom86_full">
-      <Length_ft>86</Length_ft>
-      <Outrigger>full</Outrigger>
-      <FlechetteAdjustment_add_lbs>300</FlechetteAdjustment_add_lbs>
-      <EntriesCount>13</EntriesCount>
-      <MinRadius_ft>20</MinRadius_ft>
-      <MaxRadius_ft>80</MaxRadius_ft>
-      <MaxLoad_lbs>9500</MaxLoad_lbs>
-      <MinLoad_lbs>800</MinLoad_lbs>
-    </ChartSummary>
-
-    <ChartSummary id="Boom86_partial">
-      <Length_ft>86</Length_ft>
-      <Outrigger>partial</Outrigger>
-      <FlechetteAdjustment_add_lbs>300</FlechetteAdjustment_add_lbs>
-      <EntriesCount>11</EntriesCount>
-      <MinRadius_ft>20</MinRadius_ft>
-      <MaxRadius_ft>70</MaxRadius_ft>
-      <MaxLoad_lbs>9550</MaxLoad_lbs>
-      <MinLoad_lbs>500</MinLoad_lbs>
-    </ChartSummary>
-
-    <ChartSummary id="Boom86_stowed">
-      <Length_ft>86</Length_ft>
-      <Outrigger>stowed</Outrigger>
-      <FlechetteAdjustment_add_lbs>0</FlechetteAdjustment_add_lbs>
-      <EntriesCount>4</EntriesCount>
-      <MinRadius_ft>20</MinRadius_ft>
-      <MaxRadius_ft>35</MaxRadius_ft>
-      <MaxLoad_lbs>4900</MaxLoad_lbs>
-      <MinLoad_lbs>800</MinLoad_lbs>
-    </ChartSummary>
-
-    <ChartSummary id="Boom100_full">
-      <Length_ft>100</Length_ft>
-      <Outrigger>full</Outrigger>
-      <FlechetteAdjustment_add_lbs>250</FlechetteAdjustment_add_lbs>
-      <EntriesCount>15</EntriesCount>
-      <MinRadius_ft>20</MinRadius_ft>
-      <MaxRadius_ft>90</MaxRadius_ft>
-      <MaxLoad_lbs>7450</MaxLoad_lbs>
-      <MinLoad_lbs>500</MinLoad_lbs>
-    </ChartSummary>
-
-    <ChartSummary id="Boom100_partial">
-      <Length_ft>100</Length_ft>
-      <Outrigger>partial</Outrigger>
-      <FlechetteAdjustment_add_lbs>250</FlechetteAdjustment_add_lbs>
-      <EntriesCount>11</EntriesCount>
-      <MinRadius_ft>20</MinRadius_ft>
-      <MaxRadius_ft>70</MaxRadius_ft>
-      <MaxLoad_lbs>7450</MaxLoad_lbs>
-      <MinLoad_lbs>600</MinLoad_lbs>
-    </ChartSummary>
-
-    <ChartSummary id="Boom100_stowed">
-      <Length_ft>100</Length_ft>
-      <Outrigger>stowed</Outrigger>
-      <FlechetteAdjustment_add_lbs>0</FlechetteAdjustment_add_lbs>
-      <EntriesCount>3</EntriesCount>
-      <MinRadius_ft>25</MinRadius_ft>
-      <MaxRadius_ft>35</MaxRadius_ft>
-      <MaxLoad_lbs>3200</MaxLoad_lbs>
-      <MinLoad_lbs>900</MinLoad_lbs>
-    </ChartSummary>
-
-    <ChartSummary id="Jib25_full">
-      <Name>Jib25</Name>
-      <Length_ft>25</Length_ft>
-      <Outrigger>full</Outrigger>
-      <EntriesCount>10</EntriesCount>
-      <MinRadius_ft>30</MinRadius_ft>
-      <MaxRadius_ft>75</MaxRadius_ft>
-      <MaxLoad_lbs>3900</MaxLoad_lbs>
-      <MinLoad_lbs>600</MinLoad_lbs>
-    </ChartSummary>
-
-    <ChartSummary id="Jib25_partial">
-      <Name>Jib25</Name>
-      <Length_ft>25</Length_ft>
-      <Outrigger>partial</Outrigger>
-      <EntriesCount>8</EntriesCount>
-      <MinRadius_ft>30</MinRadius_ft>
-      <MaxRadius_ft>65</MaxRadius_ft>
-      <MaxLoad_lbs>3900</MaxLoad_lbs>
-      <MinLoad_lbs>700</MinLoad_lbs>
-    </ChartSummary>
-
-    <ChartSummary id="Jib44_full">
-      <Name>Jib44</Name>
-      <Length_ft>44</Length_ft>
-      <Outrigger>full</Outrigger>
-      <EntriesCount>11</EntriesCount>
-      <MinRadius_ft>30</MinRadius_ft>
-      <MaxRadius_ft>80</MaxRadius_ft>
-      <MaxLoad_lbs>2750</MaxLoad_lbs>
-      <MinLoad_lbs>600</MinLoad_lbs>
-    </ChartSummary>
-
-    <ChartSummary id="Jib44_partial">
-      <Name>Jib44</Name>
-      <Length_ft>44</Length_ft>
-      <Outrigger>partial</Outrigger>
-      <EntriesCount>10</EntriesCount>
-      <MinRadius_ft>30</MinRadius_ft>
-      <MaxRadius_ft>75</MaxRadius_ft>
-      <MaxLoad_lbs>2750</MaxLoad_lbs>
-      <MinLoad_lbs>550</MinLoad_lbs>
-    </ChartSummary>
-
-  </ChartsSummary>
 
   <!-- ========================================================= -->
   <!-- 6. NOTES                                            -->

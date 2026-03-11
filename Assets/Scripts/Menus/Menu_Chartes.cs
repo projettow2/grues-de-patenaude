@@ -50,7 +50,7 @@ public class Menu_Chartes : MonoBehaviour
 
     private void OnEnable()
     {
-        DebugScrollState("OnEnable()");
+        RegenerateChart();
     }
 
     void OnDestroy()
@@ -169,14 +169,14 @@ public class Menu_Chartes : MonoBehaviour
 
     private void BuildBoomLists()
     {
-        lengthsBoom = Grue.craneData.Charts
+        lengthsBoom = Grue.craneData.Charts.ChartList
             .Where(c => c.Type == ChartType.Boom)
             .Select(c => c.LengthFt)
             .Distinct()
             .OrderBy(v => v)
             .ToList();
 
-        radiiBoom = Grue.craneData.Charts
+        radiiBoom = Grue.craneData.Charts.ChartList
             .Where(c => c.Type == ChartType.Boom)
             .SelectMany(c => c.Entries.Select(e => e.Radius))
             .Distinct()
@@ -185,14 +185,14 @@ public class Menu_Chartes : MonoBehaviour
     }
     private void BuildJibLists()
     {
-        lengthsJib = Grue.craneData.Charts
+        lengthsJib = Grue.craneData.Charts.ChartList
             .Where(c => c.Type == ChartType.Jib)
             .Select(c => c.LengthFt)
             .Distinct()
             .OrderBy(v => v)
             .ToList();
 
-        radiiJib = Grue.craneData.Charts
+        radiiJib = Grue.craneData.Charts.ChartList
             .Where(c => c.Type == ChartType.Jib)
             .SelectMany(c => c.Entries.Select(e => e.Radius))
             .Distinct()
@@ -240,11 +240,11 @@ public class Menu_Chartes : MonoBehaviour
     {
         string mode = dropdownOutriggers.options[dropdownOutriggers.value].text;
 
-        var boomCharts = Grue.craneData.Charts
+        var boomCharts = Grue.craneData.Charts.ChartList
             .OfType<ChartForBoom>()
             .Where(c => c.Outrigger.Equals(mode, StringComparison.OrdinalIgnoreCase));
 
-        var jibCharts = Grue.craneData.Charts
+        var jibCharts = Grue.craneData.Charts.ChartList
             .OfType<ChartForJib>()
             .Where(c => c.Outrigger.Equals(mode, StringComparison.OrdinalIgnoreCase));
 
@@ -270,12 +270,12 @@ public class Menu_Chartes : MonoBehaviour
     {
         string mode = dropdownOutriggers.options[dropdownOutriggers.value].text;
 
-        var boomRadii = Grue.craneData.Charts
+        var boomRadii = Grue.craneData.Charts.ChartList
             .OfType<ChartForBoom>()
             .Where(c => c.Outrigger.Equals(mode, StringComparison.OrdinalIgnoreCase))
             .SelectMany(c => c.Entries.Select(e => e.Radius));
 
-        var jibRadii = Grue.craneData.Charts
+        var jibRadii = Grue.craneData.Charts.ChartList
             .OfType<ChartForJib>()
             .Where(c => c.Outrigger.Equals(mode, StringComparison.OrdinalIgnoreCase))
             .SelectMany(c => c.Entries.Select(e => e.Radius));
@@ -435,8 +435,37 @@ public class Menu_Chartes : MonoBehaviour
             return;
         }
 
-        // 3) Cellule valide → on remplit
-        ui.SetData(entry.Load, radius, length, entry.Angle, type, outrigger);
+        // 3) Calcul du load de base
+        float baseLoad = entry.Load;
+
+        // 4) Calcul de la correction du jib
+        float correction = 0f;
+
+        var jibConfig = Grue.craneData.Charts.JibConfig;
+
+        // 1) Aucun jib dans la configuration → aucune correction
+        if (LiftContext.JibState == JibState.None)
+        {
+            // aucune correction
+        }
+        else
+        {
+            // 2) Le jib existe (Stowed ou NotInstalled)
+            if (Grue.craneData.jibCorrectionIndex.TryGetValue(length, out float adj))
+            {
+                // Si l'état réel diffère de l'état des chartes
+                if (LiftContext.JibState != jibConfig.DefaultJibState)
+                {
+                    correction = jibConfig.JibCorrectionIncluded ? adj : -adj;
+                }
+            }
+        }
+
+
+        float finalLoad = baseLoad + correction;
+
+        // 5) Remplir la cellule
+        ui.SetData(finalLoad, radius, length, entry.Angle, type, outrigger);
     }
 
     private void DebugScrollState(string tag)

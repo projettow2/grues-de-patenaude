@@ -23,15 +23,15 @@ static public class Grue
             return false;
         }
 
-        Debug.Log($"Ready to load: {fullPath}");
+        //Debug.Log($"Ready to load: {fullPath}");
         craneData = LoadXml<CraneData>(fullPath);
-        Debug.Log("Charts loaded = " + Grue.craneData.Charts?.Count);
-        foreach (var chart in Grue.craneData.Charts)
-        {
-            Debug.Log(
-                $"[{chart.GetType().Name}] Length={chart.LengthFt}, Mode={chart.Type}, Outrigger={chart.Outrigger}, Entries={chart.Entries?.Count}"
-            );
-        }
+        //Debug.Log("Charts loaded = " + Grue.craneData.Charts.ChartList?.Count);
+        //foreach (var chart in Grue.craneData.Charts.ChartList)
+        //{
+        //    Debug.Log(
+        //        $"[{chart.GetType().Name}] Length={chart.LengthFt}, Mode={chart.Type}, Outrigger={chart.Outrigger}, Entries={chart.Entries?.Count}"
+        //    );
+        //}
 
         if (craneData.IsUnityNull())
         {
@@ -117,60 +117,54 @@ public abstract class Chart
 [XmlRoot("CraneData")]
 public class CraneData
 {
-    [XmlElement(Order = 1)]
+    [XmlElement]
     public CraneInfo CraneInfo { get; set; }
 
-    [XmlElement(Order = 2)]
+    [XmlElement]
     public Configuration Configuration { get; set; }
 
-    [XmlElement(Order = 3)]
+    [XmlElement]
     public Equipment Equipment { get; set; }
 
-    [XmlArray("Charts", Order = 4)]
-    [XmlArrayItem("ChartForBoom", typeof(ChartForBoom))]
-    [XmlArrayItem("ChartForJib", typeof(ChartForJib))]
-    public List<Chart> Charts { get; set; }
+    // 🔵 Charts devient un conteneur (JibConfig + Chart list)
+    [XmlElement("Charts")]
+    public ChartsContainer Charts { get; set; }
 
-    [XmlElement(Order = 5)]
-    public ChartsSummary ChartsSummary { get; set; }
-
-    [XmlElement(Order = 6)]
+    [XmlElement]
     public Notes Notes { get; set; }
 
+    // 🔵 Index des chartes
     [XmlIgnore]
     public Dictionary<(ChartType type, string outrigger, float length), Chart> chartIndex;
 
+    // 🔵 Index des corrections du jib
+    [XmlIgnore]
+    public Dictionary<float, float> jibCorrectionIndex { get; private set; }
 
-    public ChartEntry GetEntryFor(ChartType type, float length, float radius, string outrigger)
-    {
-        outrigger = outrigger.ToLower();
-
-        if (!chartIndex.TryGetValue((type, outrigger, length), out var chart))
-        {
-            Debug.Log($"❌ Chart not found: type={type}, outrigger={outrigger}, length={length}");
-            return null;
-        }
-
-        return chart.Entries.FirstOrDefault(e => Mathf.Abs(e.Radius - radius) < 0.1f);
-    }
-
+    // 🔵 BuildIndex mis à jour
     public void BuildIndex()
     {
-        chartIndex = new Dictionary<(ChartType, string, float), Chart>();
+        chartIndex = new Dictionary<(ChartType type, string outrigger, float length), Chart>();
+        jibCorrectionIndex = new Dictionary<float, float>();
 
-        foreach (var chart in Charts)
+        // Index des chartes
+        if (Charts?.ChartList != null)
         {
-            var key = (chart.Type, chart.Outrigger.ToLower(), chart.LengthFt);
-            chartIndex[key] = chart;
+            foreach (var chart in Charts.ChartList)
+            {
+                chartIndex[(chart.Type, chart.Outrigger.ToLower(), chart.LengthFt)] = chart;
+            }
+        }
+
+        // Index des corrections du jib
+        if (Charts?.JibConfig?.JibCorrections != null)
+        {
+            foreach (var jc in Charts.JibConfig.JibCorrections)
+            {
+                jibCorrectionIndex[jc.Length_ft] = jc.Value_lbs;
+            }
         }
     }
-
-
-    private bool MatchFloat(float a, float b)
-    {
-        return Mathf.Abs(a - b) < 0.05f;
-    }
-
 }
 
 public class CraneInfo
@@ -332,67 +326,6 @@ public class HookClearance
     public float ValueIn { get; set; }
 }
 
-public class Equipment
-{
-    public HookBlockList HookBlocks { get; set; }
-    public AuxiliarySheaveList AuxiliarySheaves { get; set; }
-    public LiftingCableList LiftingCables { get; set; }
-}
-
-public class HookBlockList
-{
-    [XmlElement("HookBlock")]
-    public List<HookBlock> Items { get; set; }
-}
-
-public class HookBlock
-{
-    [XmlAttribute("id")]
-    public string Id { get; set; }
-
-    public string Description { get; set; }
-    public float Weight_lbs { get; set; }
-    public float Capacity_tons_us { get; set; }
-    public float Capacity_lbs { get; set; }
-}
-
-public class AuxiliarySheaveList
-{
-    [XmlElement("Sheave")]
-    public List<AuxiliarySheave> Items { get; set; }
-}
-
-public class AuxiliarySheave
-{
-    [XmlAttribute("id")]
-    public string Id { get; set; }
-
-    public string Description { get; set; }
-    public float Weight_lbs { get; set; }
-    public float Capacity_tons_us { get; set; }
-    public float Capacity_lbs { get; set; }
-}
-
-public class LiftingCableList
-{
-    [XmlElement("Cable")]
-    public List<LiftingCable> Items { get; set; }
-}
-
-public class LiftingCable
-{
-    [XmlAttribute("id")]
-    public string Id { get; set; }
-
-    public string Description { get; set; }
-    public float Length_ft { get; set; }
-    public float NominalCapacity_lbs { get; set; }
-    public string Diameter_in { get; set; }
-    public bool RotationResistant { get; set; }
-    public float Mass_lbs_per_ft { get; set; }
-    public float TotalMass_lbs { get; set; }
-}
-
 public class ChartForBoom : Chart
 {
     public ChartForBoom()
@@ -437,31 +370,6 @@ public class FlechetteAdjustment
     public float AddLbs { get; set; }
 }
 
-
-
-public class ChartsSummary
-{
-    [XmlElement("ChartSummary")]
-    public List<ChartSummary> Items { get; set; }
-}
-
-public class ChartSummary
-{
-    [XmlAttribute("id")]
-    public string Id { get; set; }
-
-    public float Length_ft { get; set; }
-    public string Outrigger { get; set; }
-    public float FlechetteAdjustment_add_lbs { get; set; }
-    public int EntriesCount { get; set; }
-    public float MinRadius_ft { get; set; }
-    public float MaxRadius_ft { get; set; }
-    public float MaxLoad_lbs { get; set; }
-    public float MinLoad_lbs { get; set; }
-
-    public string Name { get; set; } // pour les jibs
-}
-
 public class Notes
 {
     [XmlElement("Note")]
@@ -473,3 +381,28 @@ public class Height
     public float? TransportHeight_ft { get; set; }
     public float? WorkingHeight_ft { get; set; }
 }
+
+public class ChartsContainer
+{
+    [XmlElement("JibConfig")]
+    public JibConfig JibConfig { get; set; }
+
+    [XmlElement("ChartForBoom", typeof(ChartForBoom))]
+    [XmlElement("ChartForJib", typeof(ChartForJib))]
+    public List<Chart> ChartList { get; set; }
+}
+
+
+public class JibConfig
+{
+    public JibState DefaultJibState { get; set; }
+    public bool JibCorrectionIncluded { get; set; }
+    public List<JibCorrection> JibCorrections { get; set; }
+}
+
+public class JibCorrection
+{
+    public float Length_ft { get; set; }
+    public float Value_lbs { get; set; }
+}
+

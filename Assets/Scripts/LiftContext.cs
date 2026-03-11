@@ -1,3 +1,11 @@
+public enum JibState
+{
+    None,           // La grue n’a pas de jib du tout
+    Stowed,         // Jib remis (rangé sur la flèche)
+    NotInstalled    // Jib non installé (resté au sol)
+}
+
+
 public static class LiftContext
 {
     // --- Données de la cellule ---
@@ -8,6 +16,7 @@ public static class LiftContext
     public static ChartType Type { get; set; }
     public static string Outrigger { get; set; }
     public static bool HasSelection { get; set; }
+    public static JibState JibState { get; set; } = JibState.None;
 
     // --- Accessoires (à venir) ---
     public static float HookWeight { get; set; }

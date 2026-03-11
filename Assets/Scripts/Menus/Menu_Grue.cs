@@ -45,9 +45,11 @@ public class Menu_Grue : Menu
         // Grue chargee
         ClearFields();
         // Fill fields
-        FillFields();
         Grue.craneData.BuildIndex();
+        InitialValues();
 
+
+        FillFields();
         CraneEvents.RaiseGrueChanged();
     }
 
@@ -130,6 +132,17 @@ public class Menu_Grue : Menu
         Vector2 size = rt.sizeDelta;
         size.y = infoHeight;
         rt.sizeDelta = size;
+
+    }
+
+    private void InitialValues()
+    {
+        // Initialisation des valeurs de LiftContext
+
+        // JibState
+        var jibConfig = Grue.craneData.Charts.JibConfig;
+        if (jibConfig == null) LiftContext.JibState = JibState.None;
+        else LiftContext.JibState = jibConfig.DefaultJibState;
 
     }
 }
